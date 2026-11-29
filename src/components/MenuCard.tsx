@@ -2,6 +2,7 @@ import { IMenu } from '@/lib/menu/type';
 import { Button } from '@base-ui/react';
 import { Badge, MapPin, ShoppingBag, Star } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 
 
@@ -13,14 +14,18 @@ const MenuCard = ({item}:{item: IMenu}) => {
                 className="group overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-orange-100">
+                <Link href={`/menu/${item._id}`}>
                   <Image
                     src={item.imageUrl || "https://i.pinimg.com/736x/3e/96/f2/3e96f2c117a943e94ce61a45df8b1e7b.jpg"}
                     alt={item.name}
-                    fill
+                    loading='eager'
+                    width={450}
+                    height={200}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    unoptimized={Boolean(item.imageUrl?.startsWith("http"))}
+                 
                   />
+                  </Link>
                   <div className="absolute left-4 top-4">
                     <Badge className="bg-white/95 text-foreground shadow-sm backdrop-blur">
                       {item.category}

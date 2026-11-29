@@ -18,6 +18,7 @@ const categories = ["All", "Classic", "Specialty", "Vegetarian", "Sides"];
 
 const fallbackItems: IMenu[] = [
   {
+    _id: "fallback-firehouse-pepperoni",
     name: "Firehouse Pepperoni",
     category: "Classic",
     description:
@@ -27,6 +28,7 @@ const fallbackItems: IMenu[] = [
     imageUrl: heroPizza.src,
   },
   {
+    _id: "fallback-garden-harvest",
     name: "Garden Harvest",
     category: "Vegetarian",
     description:
@@ -36,6 +38,7 @@ const fallbackItems: IMenu[] = [
     imageUrl: storyPizza.src,
   },
   {
+    _id: "fallback-truffle-mushroom",
     name: "Truffle Mushroom",
     category: "Specialty",
     description:
@@ -45,6 +48,7 @@ const fallbackItems: IMenu[] = [
     imageUrl: heroPizza.src,
   },
   {
+    _id: "fallback-margherita-classica",
     name: "Margherita Classica",
     category: "Classic",
     description:
@@ -54,6 +58,7 @@ const fallbackItems: IMenu[] = [
     imageUrl: storyPizza.src,
   },
   {
+    _id: "fallback-smoky-bbq-chicken",
     name: "Smoky BBQ Chicken",
     category: "Specialty",
     description:
@@ -63,6 +68,7 @@ const fallbackItems: IMenu[] = [
     imageUrl: heroPizza.src,
   },
   {
+    _id: "fallback-golden-garlic-knots",
     name: "Golden Garlic Knots",
     category: "Sides",
     description:

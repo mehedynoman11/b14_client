@@ -1,4 +1,5 @@
 import type { MenuCategory, MenuFieldName } from "@/lib/menu";
+import { baseUrl } from "@/lib/menu/type";
 
 export type SaveMenuItemInput = {
   name: string;
@@ -56,7 +57,7 @@ export type SaveMenuItemResult =
  * notification; return `{ ok: false, message, fieldErrors }` to show errors.
  */
 export async function saveMenuItem(input: SaveMenuItemInput): Promise<SaveMenuItemResult> {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/menu-items`, {
+  const response = await fetch(`${baseUrl}/menu-items`, {
     method: "POST",
     headers: {
       'Content-Type': 'application/json'
