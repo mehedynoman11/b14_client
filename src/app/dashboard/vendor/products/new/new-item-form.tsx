@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ChefHat, Info, Plus } from "lucide-react";
 import Link from "next/link";
-import { type ChangeEvent, type FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 import toast from "react-hot-toast";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -14,9 +14,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import {
-  ACCEPTED_IMAGE_TYPES,
   FREE_PLAN_ITEM_LIMIT,
   isMenuCategory,
   MENU_LIMITS,
@@ -25,7 +26,6 @@ import {
 } from "@/lib/menu";
 
 import MenuItemFields, { type FieldErrors } from "./menu-item-fields";
-import MenuItemImageField from "./menu-item-image-field";
 import { saveMenuItem } from "./save-menu-item";
 
 type FormValues = {
@@ -34,6 +34,7 @@ type FormValues = {
   description: string;
   price: string;
   location: string;
+  imageUrl: string;
 };
 
 type Props = {
@@ -41,11 +42,21 @@ type Props = {
   vendorName: string;
 };
 
-const validate = (values: FormValues, image: File | null): FieldErrors => {
+const isValidImageUrl = (value: string) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+};
+
+const validate = (values: FormValues): FieldErrors => {
   const errors: FieldErrors = {};
   const name = values.name.trim();
   const description = values.description.trim();
   const location = values.location.trim();
+  const imageUrl = values.imageUrl.trim();
   const price = Number(values.price.replace(/,/g, ""));
 
   if (name.length < MENU_LIMITS.nameMin || name.length > MENU_LIMITS.nameMax) {
@@ -76,8 +87,10 @@ const validate = (values: FormValues, image: File | null): FieldErrors => {
     errors.location = `Location must be between ${MENU_LIMITS.locationMin} and ${MENU_LIMITS.locationMax} characters.`;
   }
 
-  if (!image) {
-    errors.image = "Please upload an image of your item.";
+  if (!imageUrl) {
+    errors.image = "Please enter an image URL.";
+  } else if (!isValidImageUrl(imageUrl)) {
+    errors.image = "Enter a valid http(s) image URL.";
   }
 
   return errors;
@@ -85,7 +98,7 @@ const validate = (values: FormValues, image: File | null): FieldErrors => {
 
 export default function NewMenuItemForm({ usage, vendorName }: Props) {
   const [category, setCategory] = useState("");
-  const [file, setFile] = useState<File | null>(null);
+  const [imageUrl, setImageUrl] = useState("");
   const [pending, setPending] = useState(false);
   const [createdCount, setCreatedCount] = useState(0);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -96,39 +109,6 @@ export default function NewMenuItemForm({ usage, vendorName }: Props) {
 
   const clearError = (field: MenuFieldName) => {
     setErrors((current) => ({ ...current, [field]: undefined }));
-  };
-
-  const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const next = event.currentTarget.files?.[0] ?? null;
-    if (!next) {
-      setFile(null);
-      return;
-    }
-
-    if (!(ACCEPTED_IMAGE_TYPES as readonly string[]).includes(next.type)) {
-      event.currentTarget.value = "";
-      setFile(null);
-      setErrors((current) => ({
-        ...current,
-        image: "Use a JPG, PNG or WebP image.",
-      }));
-      toast.error("Use a JPG, PNG or WebP image.");
-      return;
-    }
-
-    if (next.size > MENU_LIMITS.imageMaxBytes) {
-      event.currentTarget.value = "";
-      setFile(null);
-      setErrors((current) => ({
-        ...current,
-        image: "Image must be 5 MB or smaller.",
-      }));
-      toast.error("Image must be 5 MB or smaller.");
-      return;
-    }
-
-    setFile(next);
-    clearError("image");
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -149,16 +129,13 @@ export default function NewMenuItemForm({ usage, vendorName }: Props) {
       description: readText("description"),
       price: readText("price"),
       location: readText("location"),
+      imageUrl: readText("imageUrl"),
     };
-    const imageValue = values.image;
-    const image =
-      imageValue instanceof File && imageValue.size > 0 ? imageValue : null;
 
-    const nextErrors = validate(formValues, image);
+    const nextErrors = validate(formValues);
     setErrors(nextErrors);
     if (
       Object.keys(nextErrors).length > 0 ||
-      !image ||
       !isMenuCategory(formValues.category)
     ) {
       toast.error("Please fix the highlighted fields and try again.");
@@ -173,7 +150,7 @@ export default function NewMenuItemForm({ usage, vendorName }: Props) {
         description: formValues.description.trim(),
         price: Number(formValues.price.replace(/,/g, "")),
         location: formValues.location.trim(),
-        image,
+        imageUrl: formValues.imageUrl.trim(),
       });
 
       if (!result.ok) {
@@ -182,9 +159,9 @@ export default function NewMenuItemForm({ usage, vendorName }: Props) {
         return;
       }
 
-     
+
       setCategory("");
-      setFile(null);
+      setImageUrl("");
       setErrors({});
       setCreatedCount((count) => count + 1);
       toast.success(
@@ -229,15 +206,32 @@ export default function NewMenuItemForm({ usage, vendorName }: Props) {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} noValidate className="space-y-6">
-            <MenuItemImageField
-              file={file}
-              error={errors.image}
-              onChange={handleImageChange}
-              onRemove={() => {
-                setFile(null);
-                clearError("image");
-              }}
-            />
+            <div className="space-y-2">
+              <Label htmlFor="imageUrl">Image URL</Label>
+              <Input
+                id="imageUrl"
+                name="imageUrl"
+                type="url"
+                placeholder="https://example.com/my-dish.jpg"
+                value={imageUrl}
+                onChange={(event) => {
+                  setImageUrl(event.target.value);
+                  clearError("image");
+                }}
+                aria-invalid={!!errors.image}
+              />
+              {errors.image && (
+                <p className="text-sm text-destructive">{errors.image}</p>
+              )}
+              {isValidImageUrl(imageUrl.trim()) && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={imageUrl.trim()}
+                  alt="Item preview"
+                  className="h-40 w-full rounded-md border object-cover"
+                />
+              )}
+            </div>
 
             <MenuItemFields
               category={category}

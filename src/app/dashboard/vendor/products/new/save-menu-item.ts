@@ -7,7 +7,7 @@ export type SaveMenuItemInput = {
   price: number;
   location: string;
   /** The raw file the vendor picked. Send it as multipart/form-data. */
-  image: File;
+  imageUrl: string;
 };
 
 export type SaveMenuItemResult =
@@ -57,17 +57,20 @@ export type SaveMenuItemResult =
  * notification; return `{ ok: false, message, fieldErrors }` to show errors.
  */
 export async function saveMenuItem(input: SaveMenuItemInput): Promise<SaveMenuItemResult> {
-  const body = new FormData()
-  body.append("name", input.name)
-  body.append("category", input.category)
-  body.append("description", input.description)
-  body.append("price", String(input.price))
-  body.append("location", input.location)
-  body.append("image", input.image)
+  // const body = new FormData()
+  // body.append("name", input.name)
+  // body.append("category", input.category)
+  // body.append("description", input.description)
+  // body.append("price", String(input.price))
+  // body.append("location", input.location)
+  // body.append("image", input.image)
 
-  const response = await fetch(`/${process.env.NEXT_PUBLIC_BASE_URL}/menu-items`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/menu-items`, {
     method: "POST",
-    body
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body:JSON.stringify(input)
   });
 
   if (!response.ok) {
@@ -80,6 +83,7 @@ export async function saveMenuItem(input: SaveMenuItemInput): Promise<SaveMenuIt
   }
 
   const saved = await response.json();
+  console.log("after submit", saved)
   return { ok: true, itemName: saved.name ?? input.name };
 
 }
