@@ -46,15 +46,15 @@ export default function Hero() {
             <ShoppingCart />
             Order now
           </Button> */}
-          <Button 
+          <Button
             nativeButton={false}
-        
-          render={<Link href="/menu" />}>
-            <ShoppingCart/>
+
+            render={<Link href="/menu" />}>
+            <ShoppingCart />
             Order Now
           </Button>
 
-          
+
         </div>
 
         {/* Pizza image with a floating rating card */}
@@ -69,7 +69,8 @@ export default function Hero() {
               src={heroPizza}
               alt="A freshly baked pizza topped with tomatoes, olives and cheese"
               className="aspect-[4/3] w-full object-cover"
-              priority
+              width={500}
+              height={500}
             />
           </div>
 
@@ -86,7 +87,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      
+
     </section>
   );
 }

@@ -21,6 +21,7 @@ const HeroIconPage = () => {
               src={storyPizza}
               alt="A freshly baked pizza topped with mozzarella, olives and basil"
               fill
+              sizes="(max-width: 768px) 100vw, 500px"
               loading="eager"
               className="rounded-full object-cover shadow-2xl ring-8 ring-background"
             />

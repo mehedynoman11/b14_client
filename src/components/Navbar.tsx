@@ -120,7 +120,7 @@ const Navbar = () => {
                                     </DropdownMenuLabel>
                                 </DropdownMenuGroup>
                                 <DropdownMenuSeparator />
-                                <DropdownMenuItem render={<Link href="/dashboard" />}>
+                                <DropdownMenuItem render={<Link href={`/dashboard/${session?.user?.role || 'customer'}`} />}>
                                     <LayoutDashboard /> Dashboard
                                 </DropdownMenuItem>
                                 <DropdownMenuItem render={<Link href="/profile" />}>
@@ -195,7 +195,7 @@ const Navbar = () => {
                                         <Button
                                             variant="outline"
                                             nativeButton={false}
-                                            render={<Link href="/dashboard" onClick={() => setOpen(false)} />}
+                                            render={<Link href={`/dashboard/${session?.user?.role || 'customer'}`} onClick={() => setOpen(false)} />}
                                         >
                                             <LayoutDashboard /> Dashboard
                                         </Button>
