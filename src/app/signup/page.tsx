@@ -1,5 +1,6 @@
 'use client'
 
+import GoogleButton from "@/components/GoogleButton"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -93,8 +94,8 @@ const SignUpPage = () => {
                                             onClick={() => setRole(r.value)}
                                             aria-pressed={role === r.value}
                                             className={`rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${role === r.value
-                                                    ? "border-primary bg-primary/10"
-                                                    : "border-input hover:bg-muted"
+                                                ? "border-primary bg-primary/10"
+                                                : "border-input hover:bg-muted"
                                                 }`}
                                         >
                                             <span className="block text-sm font-medium">{r.title}</span>
@@ -139,6 +140,9 @@ const SignUpPage = () => {
                                 <Button type="submit" className="w-full" disabled={loading}>
                                     {loading ? "Creating account..." : "Create account"}
                                 </Button>
+                            <Field>
+                                <GoogleButton />
+                            </Field>
                                 <FieldDescription className="text-center">
                                     By signing up, you agree to our{" "}
                                     <Link href="#" className="text-primary hover:underline">Terms</Link> and{" "}

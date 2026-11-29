@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-// import GoogleButton from "@/components/GoogleButton"
+import GoogleButton from "@/components/GoogleButton"
 import { authClient } from "@/lib/auth-client"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -100,7 +100,7 @@ const SignInPage = () => {
                                         </FieldDescription>
                                     </Field>
                                     <Field>
-                                        {/* <GoogleButton /> */}
+                                        <GoogleButton />
                                     </Field>
                                 </FieldGroup>
                             </form>
