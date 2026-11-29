@@ -1,7 +1,7 @@
-import { ArrowLeft, MapPin, ShoppingBag } from "lucide-react";
+import { ArrowLeft, MapPin } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
+import OrderNowPage from "@/components/OrderNow";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -74,13 +74,7 @@ const ItemDetailsPage = async ({
               </div>
             </div>
 
-            <Button
-              size="lg"
-              className="w-full bg-orange-600 text-white hover:bg-orange-600/90"
-            >
-              <ShoppingBag />
-              Order now
-            </Button>
+            <OrderNowPage itemId={item._id} />
           </div>
         </CardContent>
       </Card>
