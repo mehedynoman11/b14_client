@@ -1,5 +1,5 @@
 export const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-
+// base url
 export interface IMenu {
     _id: string
   name: string;
